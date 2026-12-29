@@ -1,0 +1,30 @@
+name: Raia Dispo Android 3.5 – signierte Dateien für den Entwurf
+on:
+  push:
+    branches: [release/upload-v3.5-android]
+permissions:
+  contents: write
+jobs:
+  upload:
+    if: github.repository == 'Raia1993/raia-dispo-updates'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Android-Entwurf prüfen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/Raia1993/raia-dispo-updates/releases/502147784 | jq -e '.draft and (.tag_name == "v3.5") and (.assets == []) and (.target_commitish == "4d11a2b7b17af0d0617af2b41647427a4bec40fa")'
+      - name: Signiertes Paket und Versionsdatei abgleichen
+        run: |
+          set -euo pipefail
+          source=https://raw.githubusercontent.com/Raia1993/raia-dispo-updates/4d11a2b7b17af0d0617af2b41647427a4bec40fa/raia-dispo/android
+          curl -fsS --retry 2 --max-time 30 "$source/versions/3.5/raia.apk" -o Raia-Transport-Dispo.apk
+          curl -fsS --retry 2 --max-time 30 "$source/latest.json" -o latest.json
+          sha256sum Raia-Transport-Dispo.apk latest.json > SHA256SUMS
+          grep -Fx 'a30307bb5d21ab10fd2efc7295ab33b907cb4b19cce28eb3dd4adc7dc95a58a9  Raia-Transport-Dispo.apk' SHA256SUMS
+          jq -e '.applicationId == "ch.raia.transport.dispo" and .versionCode == 24 and .versionName == "3.5" and .apkSize == 180775 and .apkSha256 == "a30307bb5d21ab10fd2efc7295ab33b907cb4b19cce28eb3dd4adc7dc95a58a9"' latest.json
+      - name: Dateien zum Entwurf hinzufügen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v3.5 --repo Raia1993/raia-dispo-updates Raia-Transport-Dispo.apk latest.json SHA256SUMS
