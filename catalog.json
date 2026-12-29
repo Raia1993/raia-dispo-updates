@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "releases": [
+    {
+      "app": "raia-dispo",
+      "title": "Raia Dispo",
+      "platform": "android",
+      "version": "3.2",
+      "build": 22,
+      "bytes": 180775,
+      "sha256": "70dd2df01a286c0f8408e00b1bdee5e0d5f0a4e83a7527129d4ac7d5d9f94d9d",
+      "manifest": "raia-dispo/android/latest.json",
+      "launcher": "raia-dispo/android/raia.apk",
+      "download": "raia-dispo/android/versions/3.2/raia.apk"
+    },
+    {
+      "app": "raia-dispo",
+      "title": "Raia Dispo",
+      "platform": "windows",
+      "version": "3.2.0.0",
+      "bytes": 214120,
+      "sha256": "9253db9cd5109950c44038b363b4e1bc4f9005ada9911f26f6cc7b28e5de77cf",
+      "manifest": "raia-dispo/windows/latest.json",
+      "launcher": "raia-dispo/windows/Raia-Transport.exe",
+      "download": "raia-dispo/windows/versions/3.2.0.0/Raia-Transport.exe"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+/*
+  X-Content-Type-Options: nosniff
+
+/index.html
+  Cache-Control: no-cache
+
+/catalog.json
+  Cache-Control: no-cache
+
+/raia-dispo/android/latest.json
+  Cache-Control: no-cache, must-revalidate
+
+/raia-dispo/android/raia.apk
+  Cache-Control: no-cache, must-revalidate
+
+/raia-dispo/android/versions/3.2/raia.apk
+  Cache-Control: public, max-age=31536000, immutable
+
+/raia-dispo/windows/latest.json
+  Cache-Control: no-cache, must-revalidate
+
+/raia-dispo/windows/Raia-Transport.exe
+  Cache-Control: no-cache, must-revalidate
+
+/raia-dispo/windows/versions/3.2.0.0/Raia-Transport.exe
+  Cache-Control: public, max-age=31536000, immutable
