@@ -124,3 +124,7 @@
 /raia-dispo/windows/versions/3.4.0.0/Raia-Transport.exe
   Cache-Control: public, max-age=31536000, immutable
   Content-Disposition: attachment; filename="Raia-Transport-Dispo-3.4.exe"
+
+/raia-dispo/windows/versions/3.5.0.0/Raia-Transport.exe
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Disposition: attachment; filename="Raia-Transport-Dispo-3.5.exe"
