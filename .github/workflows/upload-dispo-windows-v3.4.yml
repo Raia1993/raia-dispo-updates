@@ -1,0 +1,30 @@
+name: Raia Dispo Windows 3.4 – signierte Dateien für den Entwurf
+on:
+  push:
+    branches: [release/upload-v3.4-windows]
+permissions:
+  contents: write
+jobs:
+  upload:
+    if: github.repository == 'Raia1993/raia-dispo-updates'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Windows-Entwurf prüfen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/Raia1993/raia-dispo-updates/releases/502114070 | jq -e '.draft and (.tag_name == "v3.4-windows") and (.assets == []) and (.target_commitish == "acf1a174a4fc3f952f3b3f3f434eb221fca4b711")'
+      - name: Signiertes Paket und Versionsdatei abgleichen
+        run: |
+          set -euo pipefail
+          source=https://raw.githubusercontent.com/Raia1993/raia-dispo-updates/acf1a174a4fc3f952f3b3f3f434eb221fca4b711/raia-dispo/windows
+          curl -fsS --retry 2 --max-time 30 "$source/versions/3.4.0.0/Raia-Transport.exe" -o Raia-Transport-Dispo-3.4.exe
+          curl -fsS --retry 2 --max-time 30 "$source/latest.json" -o windows-latest.json
+          sha256sum Raia-Transport-Dispo-3.4.exe windows-latest.json > SHA256SUMS
+          grep -Fx '4eee0064b81b186143653e85a4809de3a807756b3f9cba31bb91a78514f5e666  Raia-Transport-Dispo-3.4.exe' SHA256SUMS
+          jq -e '.channel == "Raia-Dispo-x64" and .version == "3.4.0.0" and .bytes == 215144 and .sha256 == "4eee0064b81b186143653e85a4809de3a807756b3f9cba31bb91a78514f5e666"' windows-latest.json
+      - name: Dateien zum Entwurf hinzufügen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v3.4-windows --repo Raia1993/raia-dispo-updates Raia-Transport-Dispo-3.4.exe windows-latest.json SHA256SUMS
