@@ -24,3 +24,66 @@
 
 /raia-dispo/windows/versions/3.2.0.0/Raia-Transport.exe
   Cache-Control: public, max-age=31536000, immutable
+
+/raia-muldenbestand/android/release.json
+  Cache-Control: no-cache, must-revalidate
+
+/raia-muldenbestand/android/Raia-Muldenbestand.apk
+  Cache-Control: no-cache, must-revalidate
+
+/raia-muldenbestand/android/versions/12.0/Raia-Muldenbestand.apk
+  Cache-Control: public, max-age=31536000, immutable
+
+/raia-lieferscheine/api/app/android-release
+  Cache-Control: no-cache, must-revalidate
+
+/raia-lieferscheine/Raia_Lieferschein_Online.apk
+  Cache-Control: no-cache, must-revalidate
+
+/raia-lieferscheine/android/versions/18.0/Raia_Lieferschein_Online.apk
+  Cache-Control: public, max-age=31536000, immutable
+
+/raia-tankbuch/android/apk-release.json
+  Cache-Control: no-cache, must-revalidate
+
+/raia-tankbuch/android/Raia-Tankbuch-63.apk
+  Cache-Control: no-cache, must-revalidate
+
+/raia-tankbuch/android/versions/16.0/Raia-Tankbuch-63.apk
+  Cache-Control: public, max-age=31536000, immutable
+
+/raia-rundumkontrolle/android/release.json
+  Cache-Control: no-cache, must-revalidate
+
+/raia-rundumkontrolle/android/Rundumkontrolle-81.apk
+  Cache-Control: no-cache, must-revalidate
+
+/raia-rundumkontrolle/android/versions/13.0/Rundumkontrolle-81.apk
+  Cache-Control: public, max-age=31536000, immutable
+
+/raia-stempeluhr/v15/version.json
+  Cache-Control: no-cache, must-revalidate
+
+/raia-stempeluhr/v15/Raia-Stempeluhr.apk
+  Cache-Control: no-cache, must-revalidate
+
+/raia-stempeluhr/android/versions/1.6/Raia-Stempeluhr.apk
+  Cache-Control: public, max-age=31536000, immutable
+
+/raia-verwaltung/v15/verwaltung-version.json
+  Cache-Control: no-cache, must-revalidate
+
+/raia-verwaltung/v15/Raia-Verwaltung.apk
+  Cache-Control: no-cache, must-revalidate
+
+/raia-verwaltung/android/versions/1.6/Raia-Verwaltung.apk
+  Cache-Control: public, max-age=31536000, immutable
+
+/raia-kalender/planer1.txt
+  Cache-Control: no-cache, must-revalidate
+
+/raia-kalender/Raia-Planer.apk
+  Cache-Control: no-cache, must-revalidate
+
+/raia-kalender/android/versions/3.2/Raia-Planer.apk
+  Cache-Control: public, max-age=31536000, immutable
