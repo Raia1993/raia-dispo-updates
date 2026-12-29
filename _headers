@@ -128,3 +128,9 @@
 /raia-dispo/windows/versions/3.5.0.0/Raia-Transport.exe
   Cache-Control: public, max-age=31536000, immutable
   Content-Disposition: attachment; filename="Raia-Transport-Dispo-3.5.exe"
+
+/raia-rundumkontrolle/android/Rundumkontrolle-84.apk
+  Cache-Control: no-cache, must-revalidate
+
+/raia-rundumkontrolle/android/versions/15.0/Rundumkontrolle-84.apk
+  Cache-Control: public, max-age=31536000, immutable

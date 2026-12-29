@@ -70,13 +70,13 @@
       "title": "Raia Rundumkontrolle",
       "platform": "android",
       "version": "15.0",
-      "build": 83,
-      "bytes": 620935,
-      "sha256": "deb3045ede50d2a455bc7926f45cf8c7374f3d9138e3a8c10058f1ddeb75ffef",
+      "build": 84,
+      "bytes": 625031,
+      "sha256": "87599edb78c0a554484485accdd181b82c09397baf0d129b924511cb2f1af9a5",
       "signerSha256": "743962beeede139e3e0f3d382f9845c8936339ea50020cf8b703817f46bf7bd9",
       "manifest": "raia-rundumkontrolle/android/release.json",
-      "launcher": "raia-rundumkontrolle/android/Rundumkontrolle-83.apk",
-      "download": "raia-rundumkontrolle/android/versions/15.0/Rundumkontrolle-83.apk"
+      "launcher": "raia-rundumkontrolle/android/Rundumkontrolle-84.apk",
+      "download": "raia-rundumkontrolle/android/versions/15.0/Rundumkontrolle-84.apk"
     },
     {
       "app": "raia-rundumkontrolle",
