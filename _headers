@@ -13,7 +13,7 @@
 /raia-dispo/android/raia.apk
   Cache-Control: no-cache, must-revalidate
 
-/raia-dispo/android/versions/3.2/raia.apk
+/raia-dispo/android/versions/3.3/raia.apk
   Cache-Control: public, max-age=31536000, immutable
 
 /raia-dispo/windows/latest.json
@@ -22,7 +22,7 @@
 /raia-dispo/windows/Raia-Transport.exe
   Cache-Control: no-cache, must-revalidate
 
-/raia-dispo/windows/versions/3.2.0.0/Raia-Transport.exe
+/raia-dispo/windows/versions/3.3.0.0/Raia-Transport.exe
   Cache-Control: public, max-age=31536000, immutable
 
 /raia-muldenbestand/android/release.json
@@ -86,4 +86,10 @@
   Cache-Control: no-cache, must-revalidate
 
 /raia-kalender/android/versions/3.2/Raia-Planer.apk
+  Cache-Control: public, max-age=31536000, immutable
+
+/raia-dispo/android/versions/3.2/raia.apk
+  Cache-Control: public, max-age=31536000, immutable
+
+/raia-dispo/windows/versions/3.2.0.0/Raia-Transport.exe
   Cache-Control: public, max-age=31536000, immutable
