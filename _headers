@@ -111,3 +111,12 @@
 
 /raia-rundumkontrolle/windows/versions/14.0.0.0/Rundumkontrolle.exe
   Cache-Control: public, max-age=31536000, immutable
+
+/raia-rundumkontrolle/android/Rundumkontrolle-83.apk
+  Cache-Control: no-cache, must-revalidate
+
+/raia-rundumkontrolle/android/versions/15.0/Rundumkontrolle-83.apk
+  Cache-Control: public, max-age=31536000, immutable
+
+/raia-rundumkontrolle/windows/versions/15.0.0.0/Rundumkontrolle.exe
+  Cache-Control: public, max-age=31536000, immutable

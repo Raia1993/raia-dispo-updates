@@ -69,25 +69,25 @@
       "app": "raia-rundumkontrolle",
       "title": "Raia Rundumkontrolle",
       "platform": "android",
-      "version": "14.00",
-      "build": 82,
+      "version": "15.0",
+      "build": 83,
       "bytes": 620935,
-      "sha256": "9817ac9bccd790537be48c10175771bf65f5dca13addb3a696ddd24e60bd9d0f",
+      "sha256": "deb3045ede50d2a455bc7926f45cf8c7374f3d9138e3a8c10058f1ddeb75ffef",
       "signerSha256": "743962beeede139e3e0f3d382f9845c8936339ea50020cf8b703817f46bf7bd9",
       "manifest": "raia-rundumkontrolle/android/release.json",
-      "launcher": "raia-rundumkontrolle/android/Rundumkontrolle-82.apk",
-      "download": "raia-rundumkontrolle/android/versions/14.00/Rundumkontrolle-82.apk"
+      "launcher": "raia-rundumkontrolle/android/Rundumkontrolle-83.apk",
+      "download": "raia-rundumkontrolle/android/versions/15.0/Rundumkontrolle-83.apk"
     },
     {
       "app": "raia-rundumkontrolle",
       "title": "Raia Rundumkontrolle",
       "platform": "windows",
-      "version": "14.0.0.0",
+      "version": "15.0.0.0",
       "bytes": 330240,
-      "sha256": "6ac054b37e921a828ab2f49527fa11cd317a5e41ad296e562ffc8e3896d9ecbe",
+      "sha256": "22d5b396b64b6c9da6512572d75e6453d4dc73923f7673182f981272e29ec78f",
       "manifest": "raia-rundumkontrolle/windows/latest.json",
       "launcher": "raia-rundumkontrolle/windows/Rundumkontrolle.exe",
-      "download": "raia-rundumkontrolle/windows/versions/14.0.0.0/Rundumkontrolle.exe"
+      "download": "raia-rundumkontrolle/windows/versions/15.0.0.0/Rundumkontrolle.exe"
     },
     {
       "app": "raia-stempeluhr",
