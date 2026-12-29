@@ -1,0 +1,34 @@
+name: Raia Transport Dispo 3.6 – geprüfte Dateien zum Entwurf
+on:
+  push:
+    branches: [release/upload-dispo-v3.6]
+permissions:
+  contents: write
+jobs:
+  upload:
+    if: github.repository == 'Raia1993/raia-dispo-updates'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Entwurf prüfen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/Raia1993/raia-dispo-updates/releases/502162369 | jq -e '.draft and (.tag_name == "v3.6") and (.target_commitish == "d307478baa4f6d694f812d6c55797e48a3fc2c11") and (.assets == [])'
+      - name: Signierte Android- und Windows-Pakete prüfen
+        run: |
+          set -euo pipefail
+          source=https://raw.githubusercontent.com/Raia1993/raia-dispo-updates/d307478baa4f6d694f812d6c55797e48a3fc2c11/raia-dispo
+          curl -fsS --retry 2 --max-time 30 "$source/android/versions/3.6/raia.apk" -o Raia-Transport-Dispo.apk
+          curl -fsS --retry 2 --max-time 30 "$source/windows/versions/3.6.0.0/Raia-Transport.exe" -o Raia-Transport-Dispo-3.6.exe
+          curl -fsS --retry 2 --max-time 30 "$source/android/latest.json" -o latest.json
+          curl -fsS --retry 2 --max-time 30 "$source/windows/latest.json" -o windows-latest.json
+          sha256sum Raia-Transport-Dispo.apk Raia-Transport-Dispo-3.6.exe latest.json windows-latest.json > SHA256SUMS
+          grep -Fx '705bee76ab45d011524bffbaa956107e351623787c7ba7dfd22faf9f12d70c8a  Raia-Transport-Dispo.apk' SHA256SUMS
+          grep -Fx '364f6228cec2869b57dee83f234ee13514b75c8bd2e781e14c2a540a5365fdd7  Raia-Transport-Dispo-3.6.exe' SHA256SUMS
+          jq -e '.applicationId == "ch.raia.transport.dispo" and .versionName == "3.6" and .versionCode == 25 and .apkSize == 180775 and .apkSha256 == "705bee76ab45d011524bffbaa956107e351623787c7ba7dfd22faf9f12d70c8a"' latest.json
+          jq -e '.channel == "Raia-Dispo-x64" and .version == "3.6.0.0" and .bytes == 215144 and .sha256 == "364f6228cec2869b57dee83f234ee13514b75c8bd2e781e14c2a540a5365fdd7"' windows-latest.json
+      - name: Dateien zum Entwurf hinzufügen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v3.6 --repo Raia1993/raia-dispo-updates Raia-Transport-Dispo.apk Raia-Transport-Dispo-3.6.exe latest.json windows-latest.json SHA256SUMS
