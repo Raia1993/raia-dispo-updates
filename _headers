@@ -93,3 +93,21 @@
 
 /raia-dispo/windows/versions/3.2.0.0/Raia-Transport.exe
   Cache-Control: public, max-age=31536000, immutable
+
+/raia-rundumkontrolle/android/release.json
+  Cache-Control: no-cache, must-revalidate
+
+/raia-rundumkontrolle/android/Rundumkontrolle-82.apk
+  Cache-Control: no-cache, must-revalidate
+
+/raia-rundumkontrolle/android/versions/14.00/Rundumkontrolle-82.apk
+  Cache-Control: public, max-age=31536000, immutable
+
+/raia-rundumkontrolle/windows/latest.json
+  Cache-Control: no-cache, must-revalidate
+
+/raia-rundumkontrolle/windows/Rundumkontrolle.exe
+  Cache-Control: no-cache, must-revalidate
+
+/raia-rundumkontrolle/windows/versions/14.0.0.0/Rundumkontrolle.exe
+  Cache-Control: public, max-age=31536000, immutable
