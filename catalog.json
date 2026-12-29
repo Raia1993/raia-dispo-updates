@@ -5,14 +5,14 @@
       "app": "raia-dispo",
       "title": "Raia Dispo",
       "platform": "android",
-      "version": "3.3",
-      "build": 23,
+      "version": "3.5",
+      "build": 24,
       "bytes": 180775,
-      "sha256": "626301de0d9542be6d9ee05ee0fc3d4dfe03e6f3b16ff6c8c663e6f22c9c3c50",
+      "sha256": "a30307bb5d21ab10fd2efc7295ab33b907cb4b19cce28eb3dd4adc7dc95a58a9",
       "signerSha256": "e98a386314c4aff1204a02de02dd51d2cfdb31f3bf719f71dc4631de83edb3ba",
       "manifest": "raia-dispo/android/latest.json",
       "launcher": "raia-dispo/android/raia.apk",
-      "download": "raia-dispo/android/versions/3.3/raia.apk"
+      "download": "raia-dispo/android/versions/3.5/raia.apk"
     },
     {
       "app": "raia-dispo",

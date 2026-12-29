@@ -134,3 +134,7 @@
 
 /raia-rundumkontrolle/android/versions/15.0/Rundumkontrolle-84.apk
   Cache-Control: public, max-age=31536000, immutable
+
+/raia-dispo/android/versions/3.5/raia.apk
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Disposition: attachment; filename="Raia-Transport-Dispo-3.5.apk"
