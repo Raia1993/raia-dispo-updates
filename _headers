@@ -120,3 +120,7 @@
 
 /raia-rundumkontrolle/windows/versions/15.0.0.0/Rundumkontrolle.exe
   Cache-Control: public, max-age=31536000, immutable
+
+/raia-dispo/windows/versions/3.4.0.0/Raia-Transport.exe
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Disposition: attachment; filename="Raia-Transport-Dispo-3.4.exe"
