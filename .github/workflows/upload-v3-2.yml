@@ -1,0 +1,38 @@
+name: Raia Dispo Android 3.2 – Dateien für den Entwurf
+on:
+  push:
+    branches: [release/upload-v3.2]
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    if: github.repository == 'Raia1993/raia-dispo-updates'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Entwurf prüfen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/Raia1993/raia-dispo-updates/releases/501979941 | jq -e '.draft and (.prerelease == false) and (.tag_name == "v3.2") and (.assets == [])'
+      - name: Signierte APK und Versionsdatei prüfen
+        shell: bash
+        run: |
+          set -euo pipefail
+          origin=https://raia-dispo-updates.flashybean16.chatgpt.site/android
+          stamp=$(date +%s)
+          curl --fail --silent --show-error --retry 2 --max-time 30 "$origin/latest.json?t=$stamp" | awk '1' > latest.json
+          curl --fail --silent --show-error --retry 2 --max-time 60 "$origin/raia.apk?v=22" -o Raia-Transport-Dispo.apk
+          sha256sum -c <<'SUMS'
+          e3ef1f6cb1f19b0c40bae4539ee8e4ec3ac5101f688bea6b2d622693b85c8bac  latest.json
+          70dd2df01a286c0f8408e00b1bdee5e0d5f0a4e83a7527129d4ac7d5d9f94d9d  Raia-Transport-Dispo.apk
+          SUMS
+      - name: Dateien zu v3.2 hinzufügen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v3.2 --repo Raia1993/raia-dispo-updates latest.json Raia-Transport-Dispo.apk
