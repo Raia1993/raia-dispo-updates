@@ -138,3 +138,11 @@
 /raia-dispo/android/versions/3.5/raia.apk
   Cache-Control: public, max-age=31536000, immutable
   Content-Disposition: attachment; filename="Raia-Transport-Dispo-3.5.apk"
+
+/raia-dispo/android/versions/3.6/raia.apk
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Disposition: attachment; filename="Raia Transport Dispo 3.6.apk"
+
+/raia-dispo/windows/versions/3.6.0.0/Raia-Transport.exe
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Disposition: attachment; filename="Raia Transport Dispo 3.6.exe"
