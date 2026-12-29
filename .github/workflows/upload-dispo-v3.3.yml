@@ -1,0 +1,34 @@
+name: Raia Dispo 3.3 – signierte Dateien für den Entwurf
+on:
+  push:
+    branches: [release/upload-v3.3]
+permissions:
+  contents: write
+jobs:
+  upload:
+    if: github.repository == 'Raia1993/raia-dispo-updates'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Entwurf prüfen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/Raia1993/raia-dispo-updates/releases/502063375 | jq -e '.draft and (.prerelease == false) and (.tag_name == "v3.3") and (.assets == [])'
+      - name: Freigegebene Dateien anhand ihrer SHA-256 prüfen
+        run: |
+          set -euo pipefail
+          source=https://raw.githubusercontent.com/Raia1993/raia-dispo-updates/3f49c7e25e1b137b234f49d7a6b9478caeb58d10/raia-dispo
+          curl -fsS --retry 2 --max-time 30 "$source/android/versions/3.3/raia.apk" -o Raia-Transport-Dispo.apk
+          curl -fsS --retry 2 --max-time 30 "$source/windows/versions/3.3.0.0/Raia-Transport.exe" -o Raia-Transport.exe
+          curl -fsS --retry 2 --max-time 30 "$source/android/latest.json" -o latest.json
+          curl -fsS --retry 2 --max-time 30 "$source/windows/latest.json" -o windows-latest.json
+          sha256sum Raia-Transport-Dispo.apk Raia-Transport.exe latest.json windows-latest.json > SHA256SUMS
+          grep -Fx '626301de0d9542be6d9ee05ee0fc3d4dfe03e6f3b16ff6c8c663e6f22c9c3c50  Raia-Transport-Dispo.apk' SHA256SUMS
+          grep -Fx '1573ebceaf74a848981fd1b95d8c0881ef4e354d0a1d9e5b30272ef654fc3868  Raia-Transport.exe' SHA256SUMS
+          jq -e '.versionCode == 23 and .versionName == "3.3" and .apkSha256 == "626301de0d9542be6d9ee05ee0fc3d4dfe03e6f3b16ff6c8c663e6f22c9c3c50" and .apkSize == 180775' latest.json
+          jq -e '.channel == "Raia-Dispo-x64" and .version == "3.3.0.0" and .sha256 == "1573ebceaf74a848981fd1b95d8c0881ef4e354d0a1d9e5b30272ef654fc3868" and .bytes == 215144' windows-latest.json
+      - name: Dateien zum Entwurf hinzufügen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v3.3 --repo Raia1993/raia-dispo-updates latest.json windows-latest.json Raia-Transport-Dispo.apk Raia-Transport.exe SHA256SUMS
