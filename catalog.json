@@ -5,26 +5,26 @@
       "app": "raia-dispo",
       "title": "Raia Dispo",
       "platform": "android",
-      "version": "3.6",
-      "build": 25,
+      "version": "3.7",
+      "build": 26,
       "bytes": 180775,
-      "sha256": "705bee76ab45d011524bffbaa956107e351623787c7ba7dfd22faf9f12d70c8a",
+      "sha256": "ebf35bfe612db1ecb02b9fb122f010b721cc3c1ab4d54fb201625e480d04564e",
       "signerSha256": "e98a386314c4aff1204a02de02dd51d2cfdb31f3bf719f71dc4631de83edb3ba",
       "manifest": "raia-dispo/android/latest.json",
       "launcher": "raia-dispo/android/raia.apk",
-      "download": "raia-dispo/android/versions/3.6/raia.apk"
+      "download": "raia-dispo/android/versions/3.7/raia.apk"
     },
     {
       "app": "raia-dispo",
       "title": "Raia Dispo",
       "platform": "windows",
-      "version": "3.6.0.0",
-      "bytes": 215144,
-      "sha256": "364f6228cec2869b57dee83f234ee13514b75c8bd2e781e14c2a540a5365fdd7",
+      "version": "3.7.0.0",
+      "bytes": 215096,
+      "sha256": "f974d94ab854e2c38094f1a43bf8c7039490792bcc309dd899bdf8a00ee883a6",
       "signerSha256": "2e6a0b77146118ce22f5e2dfdccc844084dd82d77f69e4ac545bdb654d35d4d0",
       "manifest": "raia-dispo/windows/latest.json",
       "launcher": "raia-dispo/windows/Raia-Transport.exe",
-      "download": "raia-dispo/windows/versions/3.6.0.0/Raia-Transport.exe"
+      "download": "raia-dispo/windows/versions/3.7.0.0/Raia-Transport.exe"
     },
     {
       "app": "raia-muldenbestand",
